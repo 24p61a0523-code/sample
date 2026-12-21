@@ -1,0 +1,75 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Event Registration</title>
+
+    <style>
+        body {
+            background-color: lightblue;
+            font-family: Arial;
+            text-align: center;
+        }
+
+        form {
+            background: white;
+            width: 300px;
+            margin: 100px auto;
+            padding: 20px;
+            border-radius: 10px;
+        }
+
+        input {
+            padding: 10px;
+            margin: 10px;
+            width: 80%;
+        }
+
+        button {
+            background: blue;
+            color: white;
+            padding: 10px 20px;
+            border: none;
+        }
+    </style>
+</head>
+
+<body>
+
+    <form onsubmit="return validate()">
+
+        <h2>Event Registration</h2>
+
+        <input type="text" id="name" placeholder="Enter Name">
+
+        <input type="email" id="email" placeholder="Enter Email">
+
+        <button type="submit">Register</button>
+
+        <p id="msg"></p>
+
+    </form>
+
+    <script>
+        function validate() {
+
+            let name = document.getElementById("name").value;
+            let email = document.getElementById("email").value;
+
+            if (name == "" || email == "") {
+                alert("Please fill all fields");
+                return false;
+            }
+
+            document.getElementById("msg").innerHTML =
+                "Registration Successful!";
+
+            document.getElementById("msg").style.color = "green";
+
+            return false;
+        }
+    </script>
+
+</body>
+</html>
+
